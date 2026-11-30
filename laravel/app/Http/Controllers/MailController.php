@@ -52,6 +52,7 @@ class MailController extends Controller
             'sender'   => auth()->user()->email,
             'receiver' => $validated['receiver'],
             'body'     => $validated['body'],
+            'status'   => 'belum'
         ]);
 
         return redirect()->route('mail.index')
@@ -64,6 +65,13 @@ class MailController extends Controller
     public function show(string $id)
     {
         $mail = mail::findOrFail($id);
+
+        $updater = [
+            'status' => 'dibaca'
+        ];
+
+        $mail->update($updater);
+
         return view('mails.show', compact('mail'));
     }
 

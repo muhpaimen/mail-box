@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Kotak Surat')
+@section('title', 'Terkirim')
 
 @section('content')
 
-<h1>Kotak Masuk</h1>
+<h1>Surat Terkirim</h1>
 <hr>
 
 <p><a href="{{ route('mail.create') }}" class="btn">>Tulis Surat</a></p>

@@ -10,6 +10,6 @@ class mail extends Model
     protected $collection = 'mails';
 
     protected $fillable = [
-        'type','subject', 'sender', 'receiver', 'body', 'created_at'
+        'type','subject', 'sender', 'receiver', 'body', 'created_at', 'status'
     ];
 }

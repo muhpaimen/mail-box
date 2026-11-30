@@ -10,7 +10,7 @@
             <span class="btn">{{ auth()->user()->name }}</span>
             <form action="{{ route('logout') }}" method="POST" class="inline">
                 @csrf
-                <button type="submit" class="btn-logout">Logout</button>
+                <button type="submit" class="btn-del">Logout</button>
             </form>
         </div>
             

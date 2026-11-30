@@ -12,6 +12,7 @@
 <table>
     <thead>
         <tr>
+            <th>Status</th>
             <th>Subjek</th>
             <th>Dari</th>
             <th>Tanggal Diterima</th>
@@ -21,7 +22,15 @@
     <tbody>
         @forelse ($mails as $mail)
         <tr>
-            <td>{{ $mail->subject ?? 'no subject' }}</td>
+            <td>
+                @if ($mail->status == 'belum')
+                    <span style="color: red;">!Belum Dibaca!</span>
+                @endif
+                @if ($mail->status == 'dibaca')
+                    <span>dibaca</span>
+                @endif
+            </td>
+            <td>{{ $mail->subject ?? 'no subject' }} </td>
             <td>{{ $mail->sender ?? 'unknown' }}</td>
             <td>{{ $mail->created_at?->format('d-m-Y H:i') ?? '-' }}</td>
             <td>
